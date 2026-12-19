@@ -115,44 +115,6 @@
 	}
 
 	/* ----------------------------------------------------------------------
-	   Table-of-contents navigation (skills page)
-	   ---------------------------------------------------------------------- */
-	const subnavLinks = Array.from(document.querySelectorAll('.subnav-link'));
-
-	if ('IntersectionObserver' in window && subnavLinks.length) {
-		const subLinks = new Map(
-			subnavLinks.map((link) => [(link.getAttribute('href') || '').slice(1), link])
-		);
-
-		const setSubnavActive = (id) => {
-			subLinks.forEach((link, key) => {
-				const isActive = key === id;
-				link.classList.toggle('is-active', isActive);
-				if (isActive) {
-					link.setAttribute('aria-current', 'location');
-				} else {
-					link.removeAttribute('aria-current');
-				}
-			});
-		};
-
-		const subnavObserver = new IntersectionObserver(
-			(entries) => {
-				entries.forEach((entry) => {
-					if (!entry.isIntersecting) return;
-					setSubnavActive(entry.target.id === 'page-hero' ? null : entry.target.id);
-				});
-			},
-			{ rootMargin: '-35% 0px -55% 0px', threshold: 0 }
-		);
-
-		['page-hero', ...subLinks.keys()].forEach((id) => {
-			const target = document.getElementById(id);
-			if (target) subnavObserver.observe(target);
-		});
-	}
-
-	/* ----------------------------------------------------------------------
 	   Terminal command: small typewriter loop
 	   ---------------------------------------------------------------------- */
 	const commandEl = document.getElementById('terminal-command');
@@ -201,7 +163,7 @@
 	const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 	if (!prefersReducedMotion && supportsHover) {
-		const spotlightCards = document.querySelectorAll('.skill-card, .project-card, .contact-card, [data-spotlight]');
+		const spotlightCards = document.querySelectorAll('.skill-card, .project-card, .contact-card');
 
 		spotlightCards.forEach((card) => {
 			card.addEventListener('pointermove', (event) => {
