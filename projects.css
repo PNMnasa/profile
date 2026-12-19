@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Projects page
+   ========================================================================== */
+
+html {
+	scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+.projects-basic {
+	padding: calc(var(--header-h) + 72px) 0 88px;
+}
+
+.projects-basic-head {
+	max-width: 680px;
+	margin-bottom: 36px;
+}
+
+.projects-basic-head h1 {
+	margin-bottom: 12px;
+	font-size: clamp(2.1rem, 5vw, 3.2rem);
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.04em;
+}
+
+.projects-basic-lead {
+	max-width: 56ch;
+	color: var(--muted);
+	font-size: 1.02rem;
+	line-height: 1.75;
+}
+
+.projects-basic-back {
+	margin-top: 36px;
+}
+
+.projects-basic-back a {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--accent);
+	font-size: 0.92rem;
+	font-weight: 600;
+}
+
+.projects-basic-back a:hover {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+	.projects-basic {
+		padding: calc(var(--header-h) + 44px) 0 64px;
+	}
+
+	.projects-basic-head {
+		margin-bottom: 28px;
+	}
+}
