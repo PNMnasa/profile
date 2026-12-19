@@ -320,10 +320,6 @@ svg {
 	box-shadow: 0 0 26px rgba(200, 255, 77, 0.28);
 }
 
-.logo-dot {
-	color: var(--accent);
-}
-
 .site-nav {
 	display: flex;
 	align-items: center;

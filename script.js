@@ -75,46 +75,6 @@
 	}
 
 	/* ----------------------------------------------------------------------
-	   Active navigation link based on the section in view
-	   ---------------------------------------------------------------------- */
-	const navLinks = new Map();
-
-	document.querySelectorAll('.nav-link').forEach((link) => {
-		const href = link.getAttribute('href') || '';
-		const sectionId = link.dataset.section || (href.startsWith('#') ? href.slice(1) : '');
-		if (sectionId) navLinks.set(sectionId, link);
-	});
-
-	if ('IntersectionObserver' in window && navLinks.size) {
-		const setActiveLink = (id) => {
-			navLinks.forEach((link, key) => {
-				const isActive = key === id;
-				link.classList.toggle('is-active', isActive);
-				if (isActive) {
-					link.setAttribute('aria-current', 'location');
-				} else {
-					link.removeAttribute('aria-current');
-				}
-			});
-		};
-
-		const spyObserver = new IntersectionObserver(
-			(entries) => {
-				entries.forEach((entry) => {
-					if (!entry.isIntersecting) return;
-					setActiveLink(entry.target.id === 'hero' ? null : entry.target.id);
-				});
-			},
-			{ rootMargin: '-42% 0px -52% 0px', threshold: 0 }
-		);
-
-		['hero', ...navLinks.keys()].forEach((id) => {
-			const section = document.getElementById(id);
-			if (section) spyObserver.observe(section);
-		});
-	}
-
-	/* ----------------------------------------------------------------------
 	   Terminal command: small typewriter loop
 	   ---------------------------------------------------------------------- */
 	const commandEl = document.getElementById('terminal-command');
