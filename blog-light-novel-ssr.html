@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="color-scheme" content="dark">
+	<meta name="theme-color" content="#07090c">
+	<title>Light Novel SSR: đọc truyện nhanh hơn với Server-Side Rendering — PNNnasa</title>
+	<meta name="description" content="Light Novel SSR được xây dựng thế nào với TypeScript, Node.js, Vite và JSON Database.">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c8ff4d'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%230a1005'%3EP%3C/text%3E%3C/svg%3E">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<link rel="stylesheet" href="blog.css">
+	<script>document.documentElement.classList.add('js');</script>
+	<script src="script.js" defer></script>
+</head>
+<body>
+	<a class="skip-link" href="#content">Bỏ qua đến nội dung chính</a>
+
+	<header id="header" class="site-header">
+		<div class="container header-inner">
+			<a href="index.html" class="logo" aria-label="PNNnasa — Về trang chủ">
+				<span class="logo-mark" aria-hidden="true">P</span>
+				<span>PNNnasa<span class="logo-dot">.</span></span>
+			</a>
+
+			<nav id="site-nav" class="site-nav" aria-label="Điều hướng chính">
+				<ul>
+					<li><a class="nav-link" href="index.html">Trang chủ</a></li>
+					<li><a class="nav-link" href="skills.html">Kỹ năng</a></li>
+					<li><a class="nav-link is-active" href="blog.html" aria-current="true">Blog</a></li>
+					<li><a class="nav-link" href="index.html#projects">Dự án</a></li>
+					<li><a class="nav-link" href="index.html#contact">Liên hệ</a></li>
+				</ul>
+				<a class="btn btn-small btn-ghost nav-github" href="https://github.com/PNMnasa" target="_blank" rel="noopener noreferrer">
+					<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+					GitHub
+				</a>
+			</nav>
+
+			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu">
+				<span></span>
+				<span></span>
+			</button>
+		</div>
+	</header>
+
+	<main id="content">
+		<article class="post">
+			<div class="container post-container">
+				<a class="post-back" href="blog.html">← Tất cả bài viết</a>
+
+				<header class="post-head">
+					<p class="post-meta"><time datetime="2026-11-30">30/11/2026</time> · 5 phút đọc</p>
+					<h1>Light Novel SSR: đọc truyện nhanh hơn với Server-Side Rendering</h1>
+					<p class="post-lead">Light Novel SSR là web đọc truyện đa nhóm dịch được xây dựng theo kiến trúc Server-Side Rendering (SSR) với hydration phía client. Dưới đây là lý do chọn hướng đi này và cách các mảnh ghép hoạt động cùng nhau.</p>
+				</header>
+
+				<div class="post-body">
+					<h2>Bài toán</h2>
+					<p>Một trang đọc truyện cần hai điều cùng lúc: nội dung phải hiện ra thật nhanh, và các tương tác sau đó phải mượt. Với web đọc truyện đa nhóm dịch, lượng nội dung lớn, nhiều trang và nhiều nguồn — nếu mọi thứ đều dựng ở phía client thì người đọc sẽ phải chờ quá lâu.</p>
+
+					<h2>Vì sao chọn SSR?</h2>
+					<p>Với Server-Side Rendering, máy chủ dựng sẵn HTML cho từng trang rồi gửi về trình duyệt. Người đọc thấy nội dung gần như ngay lập tức, trong khi phần JavaScript phía client đảm nhiệm hydration để các thành phần tương tác hoạt động.</p>
+					<p>Cách tiếp cận này phù hợp với nội dung ít thay đổi theo từng thao tác người dùng, đồng thời thân thiện với công cụ tìm kiếm và các thiết bị có cấu hình thấp.</p>
+
+					<h2>Các mảnh ghép</h2>
+					<ul>
+						<li><strong>TypeScript</strong> — kiểu dữ liệu rõ ràng giữa máy chủ và client.</li>
+						<li><strong>Node.js</strong> — môi trường chạy phía máy chủ.</li>
+						<li><strong>Vite</strong> — công cụ phát triển và đóng gói nhanh.</li>
+						<li><strong>JSON Database</strong> — lưu trữ nhẹ, đơn giản, dễ đọc và phù hợp với quy mô dự án.</li>
+					</ul>
+
+					<h2>Điều tôi học được</h2>
+					<p>SSR không chỉ là một kỹ thuật tối ưu tốc độ. Nó buộc mình suy nghĩ rõ ràng hơn về ranh giới giữa máy chủ và client: phần nào nên dựng sẵn, phần nào cần chạy sau khi trang đã tải, và dữ liệu được truyền qua lại như thế nào.</p>
+					<p>Mã nguồn: <a href="https://github.com/PNMnasa/light_novel_ssr" target="_blank" rel="noopener noreferrer">github.com/PNMnasa/light_novel_ssr</a>.</p>
+				</div>
+
+				<footer class="post-foot">
+					<a class="post-back" href="blog.html">← Tất cả bài viết</a>
+				</footer>
+			</div>
+		</article>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container footer-inner">
+			<p>© <span id="year">2026</span> PNNnasa. Được xây dựng bằng HTML, CSS &amp; JavaScript.</p>
+			<a class="back-to-top" href="#content">
+				Lên đầu trang
+				<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+			</a>
+		</div>
+	</footer>
+</body>
+</html>
